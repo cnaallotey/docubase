@@ -1,6 +1,6 @@
 {
   "name": "@docubase/core",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Framework agnostic content pipeline for Docubase: reads a docs folder and returns pages, navigation and a search index.",
   "keywords": [
     "docs",

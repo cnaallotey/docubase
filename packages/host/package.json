@@ -1,6 +1,6 @@
 {
   "name": "@docubase/host",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Managed hosting server for Docubase sites: builds docs from git, serves them by hostname, and runs the assistant per site.",
   "keywords": [
     "docs",
@@ -36,8 +36,8 @@
     "test": "node --test \"test/*.test.js\""
   },
   "dependencies": {
-    "@docubase/core": "^0.1.0",
-    "docubase": "^0.1.0"
+    "@docubase/core": "^0.2.0",
+    "docubase": "^0.2.0"
   },
   "engines": {
     "node": ">=20"

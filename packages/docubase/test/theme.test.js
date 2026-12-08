@@ -8,7 +8,7 @@ import { FONT_FILES } from '../src/build.js';
 
 const quiet = { log: { log() {}, warn() {}, error() {} } };
 
-test('the theme ships its serif font, a brand mark and a painted header on the start page', async () => {
+test('the theme ships Geist, a brand mark and a black stage on the start page', async () => {
   const root = await mkdtemp(path.join(tmpdir(), 'docubase-theme-'));
   await writeFile(path.join(root, 'docubase.config.json'), JSON.stringify({ title: 'élan docs' }));
   await writeFile(path.join(root, 'index.md'), '---\ndescription: Start here.\n---\n# Home\n\nHello.');
@@ -16,17 +16,18 @@ test('the theme ships its serif font, a brand mark and a painted header on the s
   assert.equal(await main(['build', root], quiet), 0);
   const out = path.join(root, 'dist');
 
-  assert.equal(FONT_FILES.length, 8);
+  assert.equal(FONT_FILES.length, 10);
   for (const file of FONT_FILES) await access(path.join(out, 'assets', 'fonts', file));
   const css = await readFile(path.join(out, 'assets', 'docubase.css'), 'utf8');
-  assert.match(css, /font-family: "EB Garamond"; font-style: normal; font-weight: 400;[^}]*url\(fonts\/eb-garamond-latin-400-normal\.woff2\)/);
-  assert.ok(!/https?:\/\//.test(css.replace(/\/\*[\s\S]*?\*\//g, '')), 'the stylesheet loads nothing from other servers');
+  assert.match(css, /font-family: "Geist"; font-style: normal; font-weight: 400;[^}]*url\(fonts\/geist-latin-400-normal\.woff2\)/);
+  assert.match(css, /font-family: "Geist Mono"; font-style: normal; font-weight: 400;[^}]*url\(fonts\/geist-mono-latin-400-normal\.woff2\)/);
+  assert.ok(!/https?:\/\//.test(css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/url\("data:[^"]*"\)/g, '')), 'the stylesheet loads nothing from other servers');
 
   const home = await readFile(path.join(out, 'index.html'), 'utf8');
   assert.match(home, /<span class="brand-mark" aria-hidden="true">É<\/span>élan docs/);
   assert.match(home, /<article class="prose is-home">\n<header class="page-hero">\n<h1 class="page-title">Home<\/h1>\n<p class="lead">Start here\.<\/p>/);
-  assert.match(home, /<link rel="preload" href="\/assets\/fonts\/eb-garamond-latin-400-normal\.woff2" as="font" type="font\/woff2" crossorigin>/);
-  assert.match(home, /--accent:#2f5d46/, 'forest green is the default accent');
+  assert.match(home, /<link rel="preload" href="\/assets\/fonts\/geist-latin-400-normal\.woff2" as="font" type="font\/woff2" crossorigin>/);
+  assert.match(home, /<style>:root\{--accent:#fbff54;--on-accent:#111112;--accent-text:#[0-9a-f]{6};--accent-text-dark:#fbff54;--accent-wash:rgba\(251, 255, 84, 0\.75\);--accent-glow:rgba\(251, 255, 84, 0\.28\)\}<\/style>/, 'yellow is the default accent, with dark text on it');
 
   const guide = await readFile(path.join(out, 'guide', 'index.html'), 'utf8');
   assert.ok(!guide.includes('page-hero'), 'other pages keep a plain heading');

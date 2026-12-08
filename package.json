@@ -1,7 +1,7 @@
 {
   "name": "docubase-monorepo",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "license": "MIT",
   "packageManager": "npm@10.9.2",
   "type": "module",

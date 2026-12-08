@@ -2,7 +2,7 @@ import { watch } from 'node:fs';
 import { mkdir, rm } from 'node:fs/promises';
 import path from 'node:path';
 import { addComponentsDir, addPlugin, addServerHandler, addTemplate, createResolver, defineNuxtModule, extendPages, updateTemplates } from '@nuxt/kit';
-import { loadSite, seoTags } from '@docubase/core';
+import { accentStyle, loadSite, seoTags } from '@docubase/core';
 import { writeSupportFiles } from 'docubase/src/build.js';
 
 /** The part of a loaded site the Vue theme needs. Search text, source and link lists stay behind. */
@@ -39,6 +39,7 @@ function toSiteData(site, version) {
       links: config.links,
       footer: config.footer,
       accent: config.theme.accent,
+      accentStyle: accentStyle(config.theme.accent),
       favicon: site.favicon,
       assistant: {
         enabled: config.assistant.enabled,

@@ -19,7 +19,7 @@ Put `docubase.config.json` in your docs folder. Every field is optional.
 | `editUrl` | string | none | Adds an "Edit this page" link. Must contain `{path}` |
 | `footer` | string | empty | Text shown under every page |
 | `sidebar` | list | automatic | Replaces the generated sidebar, see [Navigation](../guides/navigation.md) |
-| `theme.accent` | hex colour | `#2f5d46` | Accent colour for links, buttons and the brand mark |
+| `theme.accent` | hex colour | `#fbff54` | Brand colour for the brand mark, the Ask AI button, link highlights and the glow on start pages. Text on it and link colours are worked out from it so they stay readable |
 | `siteUrl` | string | none | Public address of the site. Gives every page a canonical URL and full links in `llms.txt`, the feed and link previews |
 | `socialImage` | string | none | Image shown in link previews. A full URL, a path from the site root (`/og.png`) or one inside the docs output. `{page}` becomes the page path, such as `guides/setup`, or `index` for the start page |
 | `twitter` | string | none | Your X (Twitter) handle, added to link preview tags |

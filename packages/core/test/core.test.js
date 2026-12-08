@@ -214,3 +214,16 @@ test('social image and twitter settings are checked, and pages may name their ow
   assert.equal(page.image, 'images/a.png');
   await assert.rejects(compilePage({ source: 'b.md', raw: '---\nimage: 5\n---\n# B' }), /b\.md: frontmatter "image"/);
 });
+
+test('accentStyle picks readable colours for any accent', async () => {
+  const { accentStyle } = await import('../src/index.js');
+  const vars = (hex) => Object.fromEntries(accentStyle(hex).split(';').map((d) => d.split(':')));
+  assert.equal(vars('#fbff54')['--on-accent'], '#111112', 'dark text on yellow');
+  assert.equal(vars('#0f766e')['--on-accent'], '#ffffff', 'white text on teal');
+  assert.equal(vars('#0f766e')['--accent-text'], '#0f766e', 'teal already reads on white');
+  assert.notEqual(vars('#fbff54')['--accent-text'], '#fbff54', 'yellow is darkened for text on white');
+  assert.equal(vars('#fbff54')['--accent-text-dark'], '#fbff54', 'yellow reads on black');
+  assert.notEqual(vars('#1e3a8a')['--accent-text-dark'], '#1e3a8a', 'navy is lightened for text on black');
+  assert.equal(vars('#abc')['--accent'], '#aabbcc', 'short hex is expanded');
+  assert.equal(vars('#0f766e80')['--accent'], '#0f766e', 'alpha is dropped');
+});

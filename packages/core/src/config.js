@@ -45,7 +45,7 @@ export const DEFAULTS = {
     baseline: null,
     external: { ignore: [], timeoutMs: 8000 },
   },
-  theme: { accent: '#2f5d46' },
+  theme: { accent: '#fbff54' },
 };
 
 function fail(message) {

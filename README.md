@@ -74,7 +74,7 @@ site.agents;   // llms.txt, llms-full.txt and assistant chunks
 * Section level search built at build time, runs in the browser
 * Blog mode: dated posts, a post list, reading time and an Atom feed
 * Link, heading anchor and image checks, with `--strict` for CI
-* An editorial default theme: EB Garamond bundled with the site (SIL Open Font License, nothing loaded from other servers), forest green accent, soft sage surfaces and a painted sky behind the start page heading. The dashboard uses the same look.
+* A default theme in the style of the Docubase website: Geist and Geist Mono bundled with the site (SIL Open Font License, nothing loaded from other servers), white and cream surfaces, a dark pill top bar and a black stage behind the start page heading. Your `theme.accent` colours the brand mark, the Ask AI button, link highlights and the glow, and text on it is chosen to stay readable.
 * Dark mode, mobile layout, table of contents, copy buttons, keyboard search (`/` or `Ctrl K`)
 * Dev server with live reload and build errors shown on the page
 

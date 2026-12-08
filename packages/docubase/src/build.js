@@ -27,12 +27,15 @@ async function findMiniSearchBundle() {
   throw new DocubaseError('Could not find the MiniSearch browser bundle. Reinstall docubase.');
 }
 
-/** EB Garamond (SIL Open Font License) ships with the theme, so docs sites never load fonts from elsewhere. */
-export const FONT_FILES = ['400-normal', '400-italic', '500-normal', '600-normal'].flatMap((v) => [`eb-garamond-latin-${v}.woff2`, `eb-garamond-latin-ext-${v}.woff2`]);
+/** Geist and Geist Mono (SIL Open Font License) ship with the theme, so docs sites never load fonts from elsewhere. */
+const FONT_FAMILIES = { geist: ['400', '500', '600'], 'geist-mono': ['400', '500'] };
+export const FONT_FILES = Object.entries(FONT_FAMILIES).flatMap(([family, weights]) =>
+  weights.flatMap((w) => [`${family}-latin-${w}-normal.woff2`, `${family}-latin-ext-${w}-normal.woff2`]));
 
 export function fontSource(file) {
   if (!FONT_FILES.includes(file)) throw new DocubaseError(`Unknown font file ${file}`);
-  return path.join(path.dirname(require.resolve('@fontsource/eb-garamond/package.json')), 'files', file);
+  const family = file.startsWith('geist-mono-') ? 'geist-mono' : 'geist';
+  return path.join(path.dirname(require.resolve(`@fontsource/${family}/package.json`)), 'files', file);
 }
 
 /**

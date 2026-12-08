@@ -267,7 +267,7 @@ test('the dashboard page is served with a strict content security policy', async
   assert.equal((await browser.send('GET', '/app.js')).status, 200);
   assert.equal((await browser.send('GET', '/app.css')).status, 200);
   assert.match(page.headers['content-security-policy'], /font-src 'self'/);
-  const font = await browser.send('GET', '/fonts/eb-garamond-latin-400-normal.woff2');
+  const font = await browser.send('GET', '/fonts/geist-latin-400-normal.woff2');
   assert.equal(font.status, 200);
   assert.equal(font.headers['content-type'], 'font/woff2');
   assert.equal((await browser.send('GET', '/fonts/../../package.json')).status, 404);

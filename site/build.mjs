@@ -124,9 +124,9 @@ for (const page of blog.site.pages) {
   });
 }
 
-// Dress the docs and journal like the rest of the site: a skin loaded after the Docubase theme, with
-// Geist preloaded in place of the theme's serif.
-const skin = Buffer.from(`${fontCss}\n${await readFile(path.join(src, 'assets', 'docs-skin.css'), 'utf8')}`);
+// The Docubase theme already matches the site. A small skin loaded after it swaps the letter in the
+// brand mark for the Docubase mark.
+const skin = await readFile(path.join(src, 'assets', 'docs-skin.css'));
 const skinName = `docs-skin.${sha(skin)}.css`;
 await writeFile(path.join(out, 'assets', skinName), skin);
 async function htmlFiles(dir) {
@@ -141,7 +141,6 @@ async function htmlFiles(dir) {
 for (const dir of ['docs', 'blog']) {
   for (const file of await htmlFiles(path.join(out, dir))) {
     let html = await readFile(file, 'utf8');
-    html = html.replace(/<link rel="preload" href="[^"]*eb-garamond[^"]*"[^>]*>/, '<link rel="preload" href="/assets/fonts/geist-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>');
     html = html.replace('<link rel="icon" href="data:,">', ICONS);
     const withSkin = html.replace(/(<style>:root\{--accent:[^<]*<\/style>)/, `$1\n<link rel="stylesheet" href="/assets/${skinName}">`);
     if (withSkin === html) throw new Error(`could not add the skin to ${path.relative(out, file)}`);

@@ -2,7 +2,7 @@
   "title": "Docubase",
   "description": "Open source docs from a folder of Markdown. Fast pages, built in search, no account.",
   "theme": {
-    "accent": "#2f5d46"
+    "accent": "#fbff54"
   },
   "openapi": {
     "spec": "openapi.yaml",

@@ -1,5 +1,5 @@
 /** HTML templates for the default theme. Every value that comes from a file or config is escaped. */
-import { mdUrl, seoTags } from '@docubase/core';
+import { accentStyle, mdUrl, seoTags } from '@docubase/core';
 
 export function esc(value) {
   return String(value)
@@ -132,9 +132,9 @@ function shell(site, { title, description, body, currentUrl, toc = '', version, 
 <meta property="og:description" content="${esc(description || config.description)}">
 ${page ? seoHead(site, page, { pageTitle, description: description || config.description }) : ''}<link rel="icon" href="${site.favicon ? esc(config.base + site.favicon) : 'data:,'}">
 <script>try{var t=localStorage.getItem('docubase-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<link rel="preload" href="${esc(config.base)}assets/fonts/eb-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${esc(config.base)}assets/fonts/geist-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${esc(config.base)}assets/docubase.css?v=${esc(version)}">
-<style>:root{--accent:${esc(config.theme.accent)}}</style>
+<style>:root{${esc(accentStyle(config.theme.accent))}}</style>
 ${feed}${extraHead}</head>
 <body${isBlog ? ' class="layout-blog"' : ''}>
 <a class="skip" href="#content">Skip to content</a>

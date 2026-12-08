@@ -12,11 +12,12 @@ import { assertPublicHost, isPrivateAddress } from './netguard.js';
 import { DocubaseError } from './util.js';
 
 import { seoTags, socialImageUrl } from './seo.js';
+import { accentStyle } from './theme.js';
 export {
   compilePage, createProcessor, loadConfig, normalizeConfig, buildNav, buildSearchIndex, SEARCH_OPTIONS, DocubaseError, CONFIG_FILE,
   buildChunks, buildLlmsFull, buildLlmsTxt, mdUrl, pageMarkdown, buildApiPages, loadSpec,
   runDrift, readBaseline, writeBaseline, applyBaseline, findingKey, DRIFT_RULES, assertPublicHost, isPrivateAddress,
-  seoTags, socialImageUrl,
+  seoTags, socialImageUrl, accentStyle,
 };
 
 async function readMetas(root, files) {
